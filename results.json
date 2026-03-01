@@ -1,0 +1,138 @@
+{
+  "last_updated": "2025-02-28",
+  "benchmark_version": "1.0",
+  "entries": [
+    {
+      "rank": 1,
+      "method": "AutoAgent-X",
+      "authors": "Mitchell et al.",
+      "year": 2025,
+      "paper_url": "https://arxiv.org/abs/2502.XXXXX",
+      "code_url": "https://github.com/autoagentx/autoagentx",
+      "backbone_llm": "GPT-4-0125-preview",
+      "tsr_overall": 89.1,
+      "tsr_easy": 96.7,
+      "tsr_medium": 88.6,
+      "tsr_hard": 75.0,
+      "avg_steps": 6.8,
+      "avg_tokens_k": 14.2,
+      "by_domain": {
+        "web_automation": 91.3,
+        "scientific_reasoning": 87.5,
+        "software_engineering": 90.0,
+        "data_analysis": 92.5,
+        "multi_api": 84.2
+      }
+    },
+    {
+      "rank": 2,
+      "method": "TaskMatrix.AI",
+      "authors": "Liang et al.",
+      "year": 2023,
+      "paper_url": "https://arxiv.org/abs/2303.16434",
+      "code_url": null,
+      "backbone_llm": "GPT-4-0125-preview",
+      "tsr_overall": 74.3,
+      "tsr_easy": 86.7,
+      "tsr_medium": 72.7,
+      "tsr_hard": 51.9,
+      "avg_steps": 9.1,
+      "avg_tokens_k": 17.4,
+      "by_domain": {
+        "web_automation": 77.5,
+        "scientific_reasoning": 72.5,
+        "software_engineering": 75.0,
+        "data_analysis": 77.5,
+        "multi_api": 65.0
+      }
+    },
+    {
+      "rank": 3,
+      "method": "Voyager",
+      "authors": "Wang et al.",
+      "year": 2023,
+      "paper_url": "https://arxiv.org/abs/2305.16291",
+      "code_url": "https://github.com/MineDojo/Voyager",
+      "backbone_llm": "GPT-4-0125-preview",
+      "tsr_overall": 71.9,
+      "tsr_easy": 83.3,
+      "tsr_medium": 70.5,
+      "tsr_hard": 46.2,
+      "avg_steps": 10.2,
+      "avg_tokens_k": 21.6,
+      "by_domain": {
+        "web_automation": 75.0,
+        "scientific_reasoning": 70.0,
+        "software_engineering": 72.5,
+        "data_analysis": 72.5,
+        "multi_api": 60.0
+      }
+    },
+    {
+      "rank": 4,
+      "method": "HuggingGPT",
+      "authors": "Shen et al.",
+      "year": 2023,
+      "paper_url": "https://arxiv.org/abs/2303.17580",
+      "code_url": "https://github.com/microsoft/JARVIS",
+      "backbone_llm": "GPT-4-0125-preview",
+      "tsr_overall": 67.4,
+      "tsr_easy": 78.3,
+      "tsr_medium": 65.9,
+      "tsr_hard": 42.3,
+      "avg_steps": 11.4,
+      "avg_tokens_k": 19.1,
+      "by_domain": {
+        "web_automation": 70.0,
+        "scientific_reasoning": 65.0,
+        "software_engineering": 67.5,
+        "data_analysis": 70.0,
+        "multi_api": 55.0
+      }
+    },
+    {
+      "rank": 5,
+      "method": "AutoGPT",
+      "authors": "Significant Gravitas",
+      "year": 2023,
+      "paper_url": null,
+      "code_url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "backbone_llm": "GPT-4-0125-preview",
+      "tsr_overall": 63.7,
+      "tsr_easy": 75.0,
+      "tsr_medium": 62.5,
+      "tsr_hard": 36.5,
+      "avg_steps": 12.8,
+      "avg_tokens_k": 22.3,
+      "by_domain": {
+        "web_automation": 67.5,
+        "scientific_reasoning": 62.5,
+        "software_engineering": 65.0,
+        "data_analysis": 65.0,
+        "multi_api": 50.0
+      }
+    },
+    {
+      "rank": 6,
+      "method": "ReAct",
+      "authors": "Yao et al.",
+      "year": 2022,
+      "paper_url": "https://arxiv.org/abs/2210.03629",
+      "code_url": "https://github.com/ysymyth/ReAct",
+      "backbone_llm": "GPT-4-0125-preview",
+      "tsr_overall": 58.2,
+      "tsr_easy": 71.7,
+      "tsr_medium": 56.8,
+      "tsr_hard": 30.8,
+      "avg_steps": 14.3,
+      "avg_tokens_k": 18.7,
+      "by_domain": {
+        "web_automation": 62.5,
+        "scientific_reasoning": 57.5,
+        "software_engineering": 60.0,
+        "data_analysis": 60.0,
+        "multi_api": 45.0
+      }
+    }
+  ]
+}

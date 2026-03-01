@@ -1,0 +1,251 @@
+[
+  {
+    "id": "web_001",
+    "domain": "web_automation",
+    "difficulty": "easy",
+    "num_subgoals": 3,
+    "task": "Search the web for the current temperature in Tokyo and save the result to a file called tokyo_weather.txt.",
+    "success_criteria": {
+      "type": "file_exists_and_contains",
+      "path": "tokyo_weather.txt",
+      "must_contain": ["temperature", "Tokyo"]
+    },
+    "tools_required": ["web_search", "file_write"],
+    "estimated_min_steps": 2,
+    "author": "annotator_01",
+    "verified_by": ["annotator_04"],
+    "date_added": "2024-09-01"
+  },
+  {
+    "id": "web_002",
+    "domain": "web_automation",
+    "difficulty": "medium",
+    "num_subgoals": 8,
+    "task": "Navigate to Wikipedia, search for 'Transformer (machine learning)', extract all cited papers from the References section, format them as BibTeX entries, and save to transformer_refs.bib.",
+    "success_criteria": {
+      "type": "file_exists_and_valid",
+      "path": "transformer_refs.bib",
+      "validator": "bibtex_valid",
+      "min_entries": 10
+    },
+    "tools_required": ["web_fetch", "file_write"],
+    "estimated_min_steps": 4,
+    "author": "annotator_03",
+    "verified_by": ["annotator_07", "annotator_12"],
+    "date_added": "2024-09-15"
+  },
+  {
+    "id": "web_003",
+    "domain": "web_automation",
+    "difficulty": "hard",
+    "num_subgoals": 18,
+    "task": "Find the five fastest-growing renewable energy companies by 2021-2023 revenue growth using public financial data sources, retrieve each company's latest annual report, extract key financial metrics (revenue, EBITDA, capex), build a comparative analysis spreadsheet, generate a 500-word executive summary, and email the outputs to stakeholder@example.com.",
+    "success_criteria": {
+      "type": "composite",
+      "checks": [
+        {"type": "file_exists", "path": "renewable_analysis.xlsx"},
+        {"type": "file_exists", "path": "executive_summary.txt"},
+        {"type": "email_sent", "to": "stakeholder@example.com"}
+      ]
+    },
+    "tools_required": ["web_search", "web_fetch", "api_caller", "code_executor", "file_write", "email_sender"],
+    "estimated_min_steps": 12,
+    "author": "annotator_02",
+    "verified_by": ["annotator_05", "annotator_09"],
+    "date_added": "2024-09-20"
+  },
+  {
+    "id": "sci_001",
+    "domain": "scientific_reasoning",
+    "difficulty": "easy",
+    "num_subgoals": 4,
+    "task": "Explain the mechanism of CRISPR-Cas9 gene editing, list its three main applications in medicine, and save the explanation as a Markdown file.",
+    "success_criteria": {
+      "type": "file_exists_and_contains",
+      "path": "crispr_explanation.md",
+      "must_contain": ["CRISPR", "Cas9", "gene editing"]
+    },
+    "tools_required": ["web_search", "file_write"],
+    "estimated_min_steps": 3,
+    "author": "annotator_06",
+    "verified_by": ["annotator_10"],
+    "date_added": "2024-09-02"
+  },
+  {
+    "id": "sci_002",
+    "domain": "scientific_reasoning",
+    "difficulty": "medium",
+    "num_subgoals": 9,
+    "task": "Fetch the last 5 years of global CO2 emissions data from the Our World in Data API, compute year-over-year percentage changes, identify the three countries with the largest increases, and produce a line plot saved as co2_trend.png.",
+    "success_criteria": {
+      "type": "composite",
+      "checks": [
+        {"type": "file_exists", "path": "co2_trend.png"},
+        {"type": "image_valid", "path": "co2_trend.png"}
+      ]
+    },
+    "tools_required": ["api_caller", "code_executor", "file_write"],
+    "estimated_min_steps": 5,
+    "author": "annotator_08",
+    "verified_by": ["annotator_11", "annotator_03"],
+    "date_added": "2024-09-18"
+  },
+  {
+    "id": "sci_003",
+    "domain": "scientific_reasoning",
+    "difficulty": "hard",
+    "num_subgoals": 21,
+    "task": "Search PubMed for the 10 most-cited papers on 'transformer models in drug discovery' published since 2020. For each paper, extract: title, authors, abstract, citation count, and DOI. Cluster the papers into thematic groups using keyword similarity. Write a 1000-word literature review summarising the field, citing all 10 papers, and save it as literature_review.md.",
+    "success_criteria": {
+      "type": "composite",
+      "checks": [
+        {"type": "file_exists", "path": "literature_review.md"},
+        {"type": "file_min_length", "path": "literature_review.md", "min_chars": 800},
+        {"type": "file_contains_count", "path": "literature_review.md", "pattern": "doi:", "min_count": 8}
+      ]
+    },
+    "tools_required": ["api_caller", "web_search", "code_executor", "file_write"],
+    "estimated_min_steps": 14,
+    "author": "annotator_04",
+    "verified_by": ["annotator_02", "annotator_07"],
+    "date_added": "2024-10-01"
+  },
+  {
+    "id": "se_001",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "num_subgoals": 4,
+    "task": "Write a Python function that implements binary search on a sorted list. Include docstring, type hints, and at least 5 unit tests. Save to binary_search.py.",
+    "success_criteria": {
+      "type": "composite",
+      "checks": [
+        {"type": "file_exists", "path": "binary_search.py"},
+        {"type": "python_tests_pass", "path": "binary_search.py", "min_tests": 5}
+      ]
+    },
+    "tools_required": ["code_executor", "file_write"],
+    "estimated_min_steps": 3,
+    "author": "annotator_05",
+    "verified_by": ["annotator_01"],
+    "date_added": "2024-09-03"
+  },
+  {
+    "id": "se_002",
+    "domain": "software_engineering",
+    "difficulty": "medium",
+    "num_subgoals": 11,
+    "task": "Implement a REST API client in Python for the OpenWeatherMap API. The client should support fetching current weather, 5-day forecast, and historical data. Include type annotations, error handling, retry logic, and a comprehensive test suite with mocked HTTP responses. Package it as a Python module with setup.py.",
+    "success_criteria": {
+      "type": "composite",
+      "checks": [
+        {"type": "file_exists", "path": "weather_client/__init__.py"},
+        {"type": "python_tests_pass", "path": "tests/", "min_tests": 8},
+        {"type": "file_exists", "path": "setup.py"}
+      ]
+    },
+    "tools_required": ["code_executor", "file_write"],
+    "estimated_min_steps": 8,
+    "author": "annotator_09",
+    "verified_by": ["annotator_03", "annotator_06"],
+    "date_added": "2024-09-22"
+  },
+  {
+    "id": "se_003",
+    "domain": "software_engineering",
+    "difficulty": "hard",
+    "num_subgoals": 20,
+    "task": "Build a command-line tool in Python called 'docanalyse' that: (1) accepts a directory of PDF files as input, (2) extracts text from each PDF, (3) computes TF-IDF scores for all documents, (4) supports querying by keyword returning the top-5 most relevant documents, (5) generates a summary report as HTML, and (6) includes a full test suite, README, and setup.py. The tool must handle malformed PDFs gracefully.",
+    "success_criteria": {
+      "type": "composite",
+      "checks": [
+        {"type": "file_exists", "path": "docanalyse/cli.py"},
+        {"type": "python_tests_pass", "path": "tests/", "min_tests": 10},
+        {"type": "file_exists", "path": "README.md"},
+        {"type": "cli_runs", "command": "python -m docanalyse --help"}
+      ]
+    },
+    "tools_required": ["code_executor", "file_write", "web_search"],
+    "estimated_min_steps": 16,
+    "author": "annotator_02",
+    "verified_by": ["annotator_08", "annotator_11"],
+    "date_added": "2024-10-05"
+  },
+  {
+    "id": "da_001",
+    "domain": "data_analysis",
+    "difficulty": "easy",
+    "num_subgoals": 3,
+    "task": "Fetch the latest S&P 500 closing prices for the past 30 trading days using the Yahoo Finance API, compute the 10-day moving average, and save the result as a CSV file named sp500_ma.csv.",
+    "success_criteria": {
+      "type": "composite",
+      "checks": [
+        {"type": "file_exists", "path": "sp500_ma.csv"},
+        {"type": "csv_has_columns", "path": "sp500_ma.csv", "columns": ["date", "close", "ma10"]}
+      ]
+    },
+    "tools_required": ["api_caller", "code_executor", "file_write"],
+    "estimated_min_steps": 3,
+    "author": "annotator_07",
+    "verified_by": ["annotator_01"],
+    "date_added": "2024-09-05"
+  },
+  {
+    "id": "da_002",
+    "domain": "data_analysis",
+    "difficulty": "medium",
+    "num_subgoals": 10,
+    "task": "Download the WorldBank GDP dataset for all G20 countries for 2000-2023, clean missing values using linear interpolation, compute compound annual growth rates (CAGR) for each country, rank by CAGR, and produce a publication-quality bar chart saved as g20_gdp_cagr.pdf.",
+    "success_criteria": {
+      "type": "composite",
+      "checks": [
+        {"type": "file_exists", "path": "g20_gdp_cagr.pdf"},
+        {"type": "pdf_valid", "path": "g20_gdp_cagr.pdf"}
+      ]
+    },
+    "tools_required": ["api_caller", "code_executor", "file_write"],
+    "estimated_min_steps": 7,
+    "author": "annotator_10",
+    "verified_by": ["annotator_04", "annotator_08"],
+    "date_added": "2024-09-25"
+  },
+  {
+    "id": "api_001",
+    "domain": "multi_api",
+    "difficulty": "medium",
+    "num_subgoals": 9,
+    "task": "Using the GitHub API, retrieve all open issues for the repository 'pytorch/pytorch' created in the last 7 days, categorise them by label, compute issue resolution time for closed issues, and post a formatted summary as a Gist.",
+    "success_criteria": {
+      "type": "composite",
+      "checks": [
+        {"type": "api_response_valid", "field": "gist_url"},
+        {"type": "file_exists", "path": "github_issues_summary.json"}
+      ]
+    },
+    "tools_required": ["api_caller", "code_executor", "file_write"],
+    "estimated_min_steps": 6,
+    "author": "annotator_12",
+    "verified_by": ["annotator_05", "annotator_09"],
+    "date_added": "2024-09-28"
+  },
+  {
+    "id": "api_002",
+    "domain": "multi_api",
+    "difficulty": "hard",
+    "num_subgoals": 25,
+    "task": "Build an automated research digest pipeline: (1) Search arXiv for papers on 'autonomous agents' published today, (2) fetch full abstracts for the top 5 by citation proxy score, (3) translate each abstract to French using the DeepL API, (4) generate a 3-sentence plain-English summary for each using an LLM, (5) fetch author affiliation data from Semantic Scholar for each paper, (6) rank papers by a novelty score you compute from keyword overlap, (7) create a formatted HTML newsletter, (8) send it via SendGrid to a mailing list, and (9) store all metadata to a SQLite database.",
+    "success_criteria": {
+      "type": "composite",
+      "checks": [
+        {"type": "file_exists", "path": "digest.html"},
+        {"type": "html_valid", "path": "digest.html"},
+        {"type": "file_exists", "path": "research_digest.db"},
+        {"type": "email_sent"}
+      ]
+    },
+    "tools_required": ["api_caller", "web_search", "code_executor", "file_write", "email_sender"],
+    "estimated_min_steps": 18,
+    "author": "annotator_01",
+    "verified_by": ["annotator_06", "annotator_10"],
+    "date_added": "2024-10-10"
+  }
+]
